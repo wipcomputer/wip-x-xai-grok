@@ -1,0 +1,51 @@
+{
+  "name": "@wipcomputer/wip-x-xai-grok",
+  "version": "1.0.0",
+  "description": "xAI Grok + X Platform. Search the web, search X, read/write tweets, generate images, generate video. Everything X in one tool.",
+  "type": "module",
+  "main": "core/grok.mjs",
+  "exports": {
+    ".": "./core/grok.mjs",
+    "./grok": "./core/grok.mjs",
+    "./x-platform": "./core/x-platform.mjs",
+    "./auth": "./core/auth.mjs",
+    "./cli": "./cli.mjs"
+  },
+  "bin": {
+    "wip-x-xai-grok": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node -e \"import('./core/grok.mjs').then(m => console.log('Grok exports:', Object.keys(m).join(', '))); import('./core/x-platform.mjs').then(m => console.log('X exports:', Object.keys(m).join(', ')))\""
+  },
+  "keywords": [
+    "xai",
+    "grok",
+    "x",
+    "twitter",
+    "grok-imagine",
+    "search",
+    "image-generation",
+    "video-generation",
+    "x-search",
+    "web-search",
+    "tweets",
+    "sensor",
+    "actuator",
+    "agent-native",
+    "claude-code",
+    "openclaw",
+    "mcp"
+  ],
+  "author": "Parker Todd Brooks",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wipcomputer/wip-x-xai-grok.git"
+  },
+  "homepage": "https://github.com/wipcomputer/wip-x-xai-grok",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@wipcomputer/wip-1password": "^0.2.3-alpha.1",
+    "@xdevplatform/xdk": "^0.4.0"
+  }
+}
