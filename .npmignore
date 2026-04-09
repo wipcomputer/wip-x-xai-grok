@@ -1,3 +1,5 @@
 ai/
 .worktrees/
+.claude/
 .DS_Store
+CLAUDE.md

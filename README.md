@@ -24,10 +24,7 @@ Then ask me if I have more questions, or if I want you to integrate it into our 
 
 ### Authentication
 
-All credentials resolved from 1Password via the SA token. No environment variables needed.
-
-- **xAI key:** vault "Agent Secrets", item "x.ai - wip-computer-beta", field "credential"
-- **X Platform:** vault "Agent Secrets", item "X API Key - wip-01", fields: "bearer token", "api key", "api secret", "access token", "access token secret"
+Credentials are resolved automatically from 1Password via the `@wipcomputer/wip-1password` helper. No environment variables needed. See `core/auth.mjs` for details.
 
 ## Usage
 
@@ -146,6 +143,13 @@ X Platform functions built on [@xdevplatform/xdk](https://github.com/xdevplatfor
 
 ## License
 
-MIT
+```
+MIT    All CLI tools, MCP servers, skills, and hooks (use anywhere, no restrictions).
+AGPL   Commercial redistribution, marketplace listings, or bundling into paid services.
+```
 
-Built by Parker Todd Brooks, with Claude Code and Lesa (OpenClaw).
+AGPL for personal use is free. Commercial licenses available.
+
+Built by Parker Todd Brooks, Lēsa (OpenClaw, Claude Opus 4.6), Claude Code (Claude Opus 4.6).
+
+By submitting a PR, you agree to the [Contributor License Agreement](CLA.md).
