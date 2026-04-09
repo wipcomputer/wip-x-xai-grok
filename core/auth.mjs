@@ -3,9 +3,9 @@
  * Unified auth for xAI Grok API + X Platform API.
  * All credentials come from 1Password via the JS SDK helper.
  *
- * xAI key: 1Password item "x.ai - wip-computer-beta" field "credential"
- * X Platform: 1Password item "X API Key - wip-01" fields:
- *   "bearer token", "api key", "api secret", "access token", "access token secret"
+ * xAI key: 1Password item "x.ai - API KEY - wipcomputer-dev" field "credential"
+ * X Platform: 1Password item "x.com - API KEY - wipcomputer-dev" fields:
+ *   "Bearer Token", "Consumer Key", "Secret Key", "Client ID", "Client Secret"
  */
 
 import { opRead, opReadMultiple } from '@wipcomputer/wip-1password/helper';
@@ -21,12 +21,12 @@ export async function resolveXaiKey() {
   if (_xaiKey) return _xaiKey;
 
   try {
-    _xaiKey = await opRead('x.ai - wip-computer-beta', 'credential');
+    _xaiKey = await opRead('x.ai - API KEY - wipcomputer-dev', 'credential');
     return _xaiKey;
   } catch (err) {
     throw new Error(
       'xAI API key not found in 1Password.\n' +
-      'Expected: vault "Agent Secrets", item "x.ai - wip-computer-beta", field "credential".\n' +
+      'Expected: vault "Agent Secrets", item "x.ai - API KEY - wipcomputer-dev", field "credential".\n' +
       'Get your key from https://console.x.ai/'
     );
   }
@@ -43,28 +43,28 @@ export async function resolveXAuth() {
   if (_xAuth) return _xAuth;
 
   try {
-    const fields = await opReadMultiple('X API Key - wip-01', [
-      'bearer token', 'api key', 'api secret', 'access token', 'access token secret'
+    const fields = await opReadMultiple('x.com - API KEY - wipcomputer-dev ', [
+      'Bearer Token', 'Consumer Key', 'Secret Key', 'Client ID', 'Client Secret'
     ]);
 
     _xAuth = {
-      bearerToken: fields['bearer token'],
-      apiKey: fields['api key'],
-      apiSecret: fields['api secret'],
-      accessToken: fields['access token'],
-      accessTokenSecret: fields['access token secret'],
+      bearerToken: fields['Bearer Token'],
+      apiKey: fields['Consumer Key'],
+      apiSecret: fields['Secret Key'],
+      clientId: fields['Client ID'],
+      clientSecret: fields['Client Secret'],
     };
 
     if (!_xAuth.bearerToken && !_xAuth.apiKey) {
-      throw new Error('No bearer token or API key found');
+      throw new Error('No Bearer Token or Consumer Key found');
     }
 
     return _xAuth;
   } catch (err) {
     throw new Error(
       'X Platform API credentials not found in 1Password.\n' +
-      'Expected: vault "Agent Secrets", item "X API Key - wip-01".\n' +
-      'Fields: "bearer token", "api key", "api secret", "access token", "access token secret".\n' +
+      'Expected: vault "Agent Secrets", item "x.com - API KEY - wipcomputer-dev".\n' +
+      'Fields: "Bearer Token", "Consumer Key", "Secret Key", "Client ID", "Client Secret".\n' +
       'Get credentials at https://developer.x.com/en/portal/dashboard'
     );
   }
@@ -76,13 +76,13 @@ export async function resolveXAuth() {
 export async function getClientConfig(auth) {
   if (!auth) auth = await resolveXAuth();
 
-  if (auth.apiKey && auth.apiSecret && auth.accessToken && auth.accessTokenSecret) {
+  if (auth.apiKey && auth.apiSecret) {
     const { OAuth1 } = await import('@xdevplatform/xdk');
     const oauth1 = new OAuth1({
       apiKey: auth.apiKey,
       apiSecret: auth.apiSecret,
-      accessToken: auth.accessToken,
-      accessTokenSecret: auth.accessTokenSecret,
+      accessToken: auth.accessToken || '',
+      accessTokenSecret: auth.accessTokenSecret || '',
     });
     return { oauth1 };
   }
@@ -91,7 +91,7 @@ export async function getClientConfig(auth) {
     return { bearerToken: auth.bearerToken };
   }
 
-  throw new Error('No valid auth configuration. Need bearer token or full OAuth 1.0a credentials.');
+  throw new Error('No valid auth configuration. Need Bearer Token or Consumer Key + Secret Key.');
 }
 
 /**

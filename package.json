@@ -1,6 +1,6 @@
 {
   "name": "@wipcomputer/wip-x-xai-grok",
-  "version": "1.0.0",
+  "version": "1.0.1-alpha.2",
   "description": "xAI Grok + X Platform. Search the web, search X, read/write tweets, generate images, generate video. Everything X in one tool.",
   "type": "module",
   "main": "core/grok.mjs",
